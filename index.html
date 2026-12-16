@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Machu Picchu · The City Above the Clouds</title>
+<meta name="description" content="A scroll-driven portrait of Machu Picchu: the ridge, the terraces, the sun stone, the water.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#100C09; --cream:#F6ECDD; --gold:#E8A33D; --terra:#C8602F; --line:rgba(246,236,221,.16);
+  --display:"Fraunces",Georgia,serif; --text:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:20;background:transparent}
+.progress i{display:block;height:100%;width:0;background:var(--gold)}
+
+.hud{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:flex-start;
+  padding:22px 6vw;font:500 10.5px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#F6ECDD;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.hud span{display:block;opacity:.78}
+.hud .r{text-align:right}
+
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 46%;
+  transform:scale(1.04);will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(90% 70% at 8% 100%,rgba(10,8,6,.86),rgba(10,8,6,0) 62%),
+  linear-gradient(180deg,rgba(10,8,6,.62) 0%,rgba(10,8,6,.08) 30%,rgba(10,8,6,.35) 60%,rgba(10,8,6,.96) 100%)}
+.hero-inner{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 7vw 9vh}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#F6ECDDb0}
+h1{font:500 clamp(48px,9.2vw,132px)/.99 var(--display);letter-spacing:-.035em;margin:14px 0 0;max-width:10ch;text-shadow:0 4px 40px rgba(0,0,0,.55)}
+h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+.hero .lede{margin:20px 0 0;max-width:44ch;font-size:16px;line-height:1.65;color:#F6ECDDd4}
+.stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:28px}
+.stats div{font:600 20px/1.2 var(--mono);letter-spacing:-.01em;color:var(--cream)}
+.stats div span{display:block;margin-top:6px;font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#F6ECDDb8}
+
+.chapter{position:relative;padding:16vh 7vw;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:5vw;align-items:center;max-width:1400px;margin:0 auto}
+.chapter.flip{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr)}
+.chapter.flip .figure{order:2}
+.figwrap{position:relative;overflow:hidden;border-radius:2px;background:#1a1512}
+.figure img{width:100%;height:auto;aspect-ratio:1344/752;object-fit:cover;transform:scale(1.08);will-change:transform}
+.figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(246,236,221,.08)}
+.caption{margin-top:12px;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#F6ECDD73}
+.copy{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.chapter.vis .copy{opacity:1;transform:none}
+h2{font:400 clamp(34px,4.6vw,64px)/1.02 var(--display);letter-spacing:-.03em;margin:12px 0 18px}
+h2 em{font-style:italic;font-weight:500;color:var(--gold)}
+p{font-size:15.5px;line-height:1.72;color:#F6ECDDd0;margin:0 0 14px}
+.facts{margin-top:26px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);
+  font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#F6ECDD99}
+.facts b{color:var(--cream);font-weight:500}
+
+.sunboard{position:relative}
+.sunboard svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.arc{fill:none;stroke:rgba(246,236,221,.35);stroke-width:1.2;stroke-dasharray:4 6;vector-effect:non-scaling-stroke}
+.sundisc{fill:#FFD98A;filter:drop-shadow(0 0 18px rgba(255,190,110,.95))}
+.sunglow{fill:rgba(255,190,110,.16)}
+.slider{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.slider label{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#F6ECDD99}
+input[type=range]{-webkit-appearance:none;appearance:none;width:210px;height:2px;background:#F6ECDD40;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--gold);cursor:pointer;border:2px solid #100C09}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold);cursor:pointer;border:2px solid #100C09}
+.readout{font:600 13px var(--mono);letter-spacing:.06em;color:var(--cream);min-width:150px}
+
+.close{position:relative;padding:22vh 7vw 16vh;text-align:center;overflow:hidden}
+.close::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 40%,rgba(200,96,47,.22),transparent 70%)}
+.close .in{position:relative;max-width:820px;margin:0 auto}
+.close h2{font-size:clamp(40px,7.2vw,104px);margin:14px 0 22px}
+.close p{max-width:52ch;margin:0 auto 14px}
+blockquote{margin:34px auto 0;padding:0;max-width:34ch;font:400 clamp(20px,2.4vw,30px)/1.3 var(--display);font-style:italic;color:#F6ECDDd0}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:28px 7vw 40px;border-top:1px solid var(--line);
+  font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#F6ECDD73}
+
+@media(max-width:860px){
+  .chapter,.chapter.flip{grid-template-columns:1fr;padding:10vh 7vw;gap:28px}
+  .chapter.flip .figure{order:0}
+  .hero-inner{padding:0 6vw 8vh}
+  .stats{gap:26px}
+  .hud{padding:16px 18px}
+  .hud .r{display:none}
+  .close{padding:16vh 7vw 12vh}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .copy{transition:none;opacity:1;transform:none}
+  .hero-img,.figure img{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress"><i id="bar"></i></div>
+
+<div class="hud">
+  <div>Machu Picchu<span>13°09′47″S 72°32′44″W</span></div>
+  <div class="r">Cusco Region, Peru<span>2,430 m</span></div>
+</div>
+
+<header class="hero" id="hero">
+  <img class="hero-img" id="heroImg" src="img/01-hero.webp" alt="Machu Picchu at sunrise seen from the upper terraces, with Huayna Picchu behind" fetchpriority="high" decoding="async">
+  <div class="hero-inner">
+    <div class="eyebrow">A citadel on a saddle</div>
+    <h1>The city<br>above the <em>clouds</em></h1>
+    <p class="lede">At 2,430 metres the Inca built a royal estate on a granite ridge between two peaks, and ran water, roads and a calendar through it without mortar or iron.</p>
+    <div class="stats">
+      <div>c. 1450<span>built</span></div>
+      <div>~200<span>structures</span></div>
+      <div>1911<span>reached by Bingham</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="chapter" id="ridge">
+  <div class="figure">
+    <div class="figwrap"><img src="img/04-valley.webp" alt="The Urubamba valley filled with cloud below the citadel" loading="lazy" decoding="async"></div>
+    <div class="caption">The Urubamba loop, first light</div>
+  </div>
+  <div class="copy">
+    <div class="eyebrow">The ridge</div>
+    <h2>Why anyone would carry <em>stone</em> up</h2>
+    <p>Three rivers wrap the site in a loop. On the saddle below Huayna Picchu the rock fell apart into granite blocks, and the ridge gave views in every direction.</p>
+    <p>Nobody seems to have found it in four hundred years. When Hiram Bingham reached the ridge in 1911, farming families were living on the terraces below.</p>
+    <div class="facts">
+      <div><span>Altitude</span><b>2,430 m</b></div>
+      <div><span>Huayna Picchu</span><b>2,693 m</b></div>
+      <div><span>Masonry</span><b>fitted, no mortar</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter flip" id="terrace">
+  <div class="figure">
+    <div class="figwrap"><img src="img/02-terraces.webp" alt="Inca stone terraces stepping up the hillside" loading="lazy" decoding="async"></div>
+    <div class="caption">Terraces above the urban sector</div>
+  </div>
+  <div class="copy">
+    <div class="eyebrow">The terraces</div>
+    <h2>A laboratory laid in <em>steps</em></h2>
+    <p>Six hundred terraces climb the slope, each a retaining wall filled with gravel, sand and topsoil. They held the hill in place and held water.</p>
+    <p>Different levels make different microclimates. The Inka grew maize at the bottom, then coca, then potatoes, testing conditions the way a field station would.</p>
+    <div class="facts">
+      <div><span>Terraces</span><b>600+</b></div>
+      <div><span>Drainage</span><b>under the floor</b></div>
+      <div><span>UNESCO</span><b>1983</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="sun">
+  <div class="figure sunboard">
+    <div class="figwrap"><img src="img/03-sunstone.webp" alt="The carved Intihuatana stone on its platform" loading="lazy" decoding="async"></div>
+    <svg viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true">
+      <path id="arc" class="arc" d="M 8 46 Q 50 -8 92 46"></path>
+      <circle id="glow" class="sunglow" r="9" cx="8" cy="46"></circle>
+      <circle id="disc" class="sundisc" r="2.4" cx="8" cy="46"></circle>
+    </svg>
+    <div class="caption">The Intihuatana, highest point of the citadel</div>
+  </div>
+  <div class="copy">
+    <div class="eyebrow">The sun</div>
+    <h2>The stone that <em>holds</em> the sun</h2>
+    <p>At the highest point of the citadel stands the Intihuatana, a carved rock whose name is often translated as the place that ties the sun.</p>
+    <p>At the June solstice the sun rises in the notch of the ridge behind it. The Inca calendar lived in the sky, and the stone was the mark on the ground.</p>
+    <div class="slider">
+      <label for="sunSlider">Sun position</label>
+      <input id="sunSlider" type="range" min="0" max="100" value="50" aria-label="Move the sun along its arc">
+      <span class="readout" id="sunRead">equinox</span>
+    </div>
+    <div class="facts">
+      <div><span>Intihuatana</span><b>hitching post of the sun</b></div>
+      <div><span>Alignment</span><b>June solstice</b></div>
+      <div><span>Faces</span><b>east</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter flip" id="water">
+  <div class="figure">
+    <div class="figwrap"><img src="img/01-hero.webp" alt="Stone channels and terraces of the citadel in morning light" loading="lazy" decoding="async" style="object-position:50% 62%"></div>
+    <div class="caption">The agricultural sector, where the channel begins</div>
+  </div>
+  <div class="copy">
+    <div class="eyebrow">The water</div>
+    <h2>Sixteen <em>fountains</em></h2>
+    <p>A spring above the site feeds a channel that drops through a chain of stone basins. Water arrives at the top and moves down the city by itself.</p>
+    <p>It is the kind of system a civil engineer would recognise: gravity, a fall, a run of pools, and a slope that does the work.</p>
+    <div class="facts">
+      <div><span>Fountains</span><b>16</b></div>
+      <div><span>Source</span><b>a hillside spring</b></div>
+      <div><span>Slope</span><b>does the work</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="in">
+    <div class="eyebrow">Today</div>
+    <h2>The mountain keeps <em>time</em></h2>
+    <p>Machu Picchu is a World Heritage Site and one of the most visited places in South America. The stone is still fitted so tightly that a blade will not pass between the blocks.</p>
+    <blockquote>“The place that ties the sun.”</blockquote>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>Machu Picchu · Cusco Region, Peru</div>
+  <div>13.1631° S · 72.5450° W</div>
+  <div>Demo built with the Render CLI</div>
+</footer>
+
+<script>
+(() => {
+  const heroImg = document.getElementById('heroImg');
+  const bar = document.getElementById('bar');
+  let ticking = false;
+
+  function onScroll(){
+    const y = scrollY, vh = innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    const hp = Math.min(1, y / vh);
+    heroImg.style.transform = `scale(${1.04 + hp * 0.10}) translateY(${hp * 28}px)`;
+    document.querySelectorAll('.chapter').forEach(ch => {
+      const r = ch.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const img = ch.querySelector('.figure img');
+      if (!img) return;
+      const prog = (r.top + r.height / 2 - vh / 2) / vh;
+      img.style.transform = `scale(1.08) translateY(${(-prog * 26).toFixed(1)}px)`;
+    });
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), {threshold:.22});
+  document.querySelectorAll('.chapter').forEach(s => io.observe(s));
+
+  const arc = document.getElementById('arc');
+  const disc = document.getElementById('disc');
+  const glow = document.getElementById('glow');
+  const slider = document.getElementById('sunSlider');
+  const read = document.getElementById('sunRead');
+  const len = arc.getTotalLength();
+  function place(v){
+    const t = Math.max(0, Math.min(1, v / 100));
+    const pt = arc.getPointAtLength(len * t);
+    disc.setAttribute('cx', pt.x); disc.setAttribute('cy', pt.y);
+    glow.setAttribute('cx', pt.x); glow.setAttribute('cy', pt.y);
+    read.textContent = t < 0.08 ? 'sunrise' : t > 0.92 ? 'sunset' : t > 0.45 && t < 0.55 ? 'equinox' : t > 0.55 ? 'june solstice' : 'december solstice';
+  }
+  slider.addEventListener('input', e => place(+e.target.value));
+  place(50);
+})();
+</script>
+</body>
+</html>
